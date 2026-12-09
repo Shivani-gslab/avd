@@ -3,16 +3,15 @@
 # that can be found in the LICENSE file.
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Literal, cast
+from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from deepmerge.merger import Merger
 
 from deepmerge.strategy.core import STRATEGY_END
-from pyavd_utils.schema_store import get_schema_info
+from pyavd_utils.schema_store import SchemaName, get_schema_info
 
-SchemaName = Literal["eos_config", "avd_design"]
-VALID_SCHEMA_NAMES: frozenset[SchemaName] = frozenset(("eos_config", "avd_design"))
+SCHEMA_NAMES = {"eos_config": SchemaName.EosConfig, "avd_design": SchemaName.AvdDesign}
 
 
 class MergeOnSchema:
@@ -23,8 +22,8 @@ class MergeOnSchema:
     """
 
     def __init__(self, schema_name: str | None = None) -> None:
-        if schema_name is not None and schema_name not in VALID_SCHEMA_NAMES:
-            msg = f"Unsupported schema name '{schema_name}'. Expected one of {sorted(VALID_SCHEMA_NAMES)}."
+        if schema_name is not None and schema_name not in SCHEMA_NAMES:
+            msg = f"Unsupported schema name '{schema_name}'. Expected one of {sorted(SCHEMA_NAMES)}."
             raise ValueError(msg)
 
         self.schema_name = schema_name
@@ -39,7 +38,7 @@ class MergeOnSchema:
             return None
 
         try:
-            schema_info = get_schema_info(cast("SchemaName", self.schema_name), [str(path_item) for path_item in path])
+            schema_info = get_schema_info(SCHEMA_NAMES[self.schema_name], [str(path_item) for path_item in path])
             primary_key = schema_info.primary_key if schema_info is not None else None
         except Exception as error:
             msg = f"Unable to get the primary key for schema '{self.schema_name}' at schema path {path}."
