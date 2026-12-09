@@ -54,6 +54,8 @@ requires = [
     "deepmerge>=1.1.0",
     "jinja2>=3.0",
     "jsonschema-rs>=0.46.0",
+    # Schema compilation imports the pyavd-utils runtime through pyavd._utils.merge.
+    "pyavd-utils @ git+https://github.com/Shivani-gslab/pyavd-utils.git@dynamic_key_claus",
     "pyavd-utils-gen @ git+https://github.com/Shivani-gslab/pyavd-utils.git@dynamic_key_claus#subdirectory=python/pyavd-utils-gen",
     "pyyaml>=6.0.0",
     "pyyaml>=6.0.4; python_version >= '3.15'",
