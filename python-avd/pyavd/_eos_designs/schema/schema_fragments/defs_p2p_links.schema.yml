@@ -292,6 +292,7 @@ $defs:
             removed: true
             warning: true
             new_key: multicast_pim_sm
+            upgrade_handler: underlay_multicast
             remove_in_version: 6.0.0
         structured_config:
           type: dict
@@ -300,3 +301,4 @@ $defs:
             removed: true
             remove_in_version: 6.0.0
             new_key: ethernet_structured_config or port_channel_structured_config
+            upgrade_handler: p2p_links.transform_structured_config

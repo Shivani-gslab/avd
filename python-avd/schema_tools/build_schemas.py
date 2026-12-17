@@ -9,6 +9,7 @@ import subprocess
 from os.path import relpath
 from pathlib import Path
 from textwrap import indent
+from typing import Literal
 
 from deepmerge import always_merger
 from yaml import CSafeDumper, CSafeLoader
@@ -90,6 +91,12 @@ def build_schema_classes() -> None:
     from pyavd_utils_gen.schema_generation import generate_python_schema_models_from_paths  # noqa: PLC0415
 
     LOGGER.info("Rebuilding schema Python Classes...")
+    python_class_names: dict[str, Literal["EosCliConfigGen", "EosDesigns", "EosDesignsFactsProtocol", "CvDeploy"]] = {
+        "eos_cli_config_gen": "EosCliConfigGen",
+        "eos_designs": "EosDesigns",
+        "eos_designs_facts_protocol": "EosDesignsFactsProtocol",
+        "cv_deploy": "CvDeploy",
+    }
     # Load unresolved source schemas so generation can preserve references and reuse eligible model types.
     raw_yaml_schema_paths = {schema_name: schema_paths.yaml_file for schema_name, schema_paths in SCHEMAS.items() if schema_paths.python_class}
     for schema_name, schema_paths in SCHEMAS.items():
@@ -99,7 +106,7 @@ def build_schema_classes() -> None:
         LOGGER.info("Building Python Classes from schema: %s", schema_name)
         generate_python_schema_models_from_paths(
             raw_yaml_schema_paths,
-            schema_name,
+            python_class_names[schema_name],
             schema_paths.python_class,
         )
 

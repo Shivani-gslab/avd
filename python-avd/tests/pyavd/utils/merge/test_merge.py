@@ -7,7 +7,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 import yaml
 from deepmerge.strategy.core import STRATEGY_END
-from pyavd_utils.schema_store import SchemaInfo
+from pyavd_utils.schema_store import SchemaInfo, SchemaName
 
 from pyavd._utils.merge import merge
 from pyavd._utils.merge.mergeonschema import MergeOnSchema
@@ -85,7 +85,8 @@ class TestMergeOnSchema:
 
         with patch("pyavd._utils.merge.mergeonschema.get_schema_info", return_value=schema_info) as get_schema:
             assert merge_on_schema.strategy(MagicMock(), ["not_a_list_with_primary_key"], [], []) is STRATEGY_END
-        get_schema.assert_called_once_with(schema_name, ["not_a_list_with_primary_key"])
+        expected_schema_name = SchemaName.EosConfig if schema_name == "eos_config" else SchemaName.AvdDesign
+        get_schema.assert_called_once_with(expected_schema_name, ["not_a_list_with_primary_key"])
 
     def test_strategy_skips_items_without_matching_primary_key(self) -> None:
         """Only merge dict list items with matching primary-key values and leave the rest for fallback strategies."""
