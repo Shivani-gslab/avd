@@ -11944,7 +11944,6 @@ keys:
       removed: true
       warning: true
       new_key: underlay_multicast_pim_sm
-      upgrade_handler: underlay_multicast
       remove_in_version: 6.0.0
   underlay_multicast_anycast_rp:
     documentation_options:
@@ -17532,7 +17531,6 @@ $defs:
             removed: true
             warning: true
             new_key: multicast_pim_sm
-            upgrade_handler: underlay_multicast
             remove_in_version: 6.0.0
         structured_config:
           type: dict
